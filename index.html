@@ -22,12 +22,21 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFF8E7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07103A">
+<meta name="color-scheme" content="light dark">
+<script>
+/* Thème posé avant l'affichage. Choix enregistré (yk_mode), sinon un ancien choix « nuit », sinon le mode du téléphone ou de l'ordinateur. */
+(function(){var m=null;try{m=localStorage.getItem("yk_mode")||(localStorage.getItem("yk_theme")==="dark"?"dark":null);}catch(e){}
+document.documentElement.setAttribute("data-theme",m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));})();
+</script>
 <style>
 :root{
   --bg:#FFF8E7; --bg2:#FFF1CC; --card:#FFFFFF; --ink:#2B2A52; --soft:#5E5C86; --line:#F3DFA8;
-  --y:#FFD21F; --o:#FF8A1F; --r:#F0433A; --g:#27B34A; --g2:#8ADB3C;
-  --grad:linear-gradient(120deg,#FFD21F 0%,#FF9A1F 38%,#F0433A 72%,#E8306B 100%);
-  --gradG:linear-gradient(120deg,#C6E82E 0%,#3CC24E 55%,#149A6B 100%);
+  --y:#FFD21F; --o:#FF8A1F; --r:#C8261E; --g:#27B34A; --g2:#8ADB3C;
+  /* 30/11/2026 : dégradés foncés pour que le texte blanc soit lisible (contraste 4,6 minimum) */
+  --grad:linear-gradient(120deg,#CC4A00 0%,#E61C11 60%,#E3195A 100%);
+  --gradG:linear-gradient(120deg,#2A7D1E 0%,#298636 55%,#11835B 100%);
+  --gradTexte:var(--grad);
+  color-scheme:light;
   --gradY:linear-gradient(120deg,#FFE45C 0%,#FFB21F 100%);
   --yang:linear-gradient(90deg,#FF9A1F,#F0433A);
   --yin:linear-gradient(90deg,#3CC24E,#149A6B);
@@ -35,6 +44,8 @@
   --note:#FFF4D2;
 }
 html[data-theme="dark"]{
+  color-scheme:dark;
+  --gradTexte:linear-gradient(120deg,#FFD21F 0%,#FF9A1F 38%,#FF7A6A 72%,#FF6FA0 100%);
   --bg:#07103A; --bg2:#122268; --card:rgba(14,28,92,.74); --ink:#F4F8FF; --soft:#BCD0FF; --line:rgba(150,185,255,.30);
   --shadow:0 8px 30px rgba(2,6,34,.55),0 0 0 1px rgba(150,185,255,.16); --note:rgba(52,84,190,.42);
   --yin:linear-gradient(90deg,#7BEB6A,#2CCB7A);
@@ -70,7 +81,7 @@ html[data-theme="dark"] .biblio a{color:#FFD21F}
 .cadeau a{display:inline-block;line-height:0;border-radius:4px}
 .cadeau a.asso{display:inline;line-height:inherit;border-radius:0;text-decoration:underline;text-decoration-color:#F0433A;text-underline-offset:3px;text-decoration-thickness:2px}
 .cadeau img{width:88px;height:31px}
-.cadeau p{margin:0;font-family:Georgia,"Noto Serif",serif;font-weight:800;font-size:18px;color:#D9480F;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cadeau p{margin:0;font-family:Georgia,"Noto Serif",serif;font-weight:800;font-size:19px;color:#C8261E;background:var(--gradTexte);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .credit{margin:26px 0 6px;color:var(--soft);font-family:Georgia,"Noto Serif",serif;font-style:italic}
 .h1s{font-size:.62em;font-weight:400;font-style:italic;white-space:nowrap}
 .iconbtn{border:0;background:var(--card);color:var(--ink);width:46px;height:46px;border-radius:50%;font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow);flex:none}
@@ -181,9 +192,9 @@ html[data-theme="dark"] .com sup{color:#FFD21F}
 .tile .num{font-weight:900;font-size:.85rem;opacity:.95}
 .tile .nm{font-weight:800;font-size:.95rem;line-height:1.15;text-align:center}
 .tile.c0{background:linear-gradient(140deg,#FFD21F,#FF9A1F);color:#5A2B00;text-shadow:none}
-.tile.c1{background:linear-gradient(140deg,#FF9A1F,#F0433A)}
-.tile.c2{background:linear-gradient(140deg,#F0433A,#E8306B)}
-.tile.c3{background:linear-gradient(140deg,#B4E22E,#27B34A)}
+.tile.c1{background:linear-gradient(140deg,#CC4A00,#E61C11)}
+.tile.c2{background:linear-gradient(140deg,#E61C11,#E3195A)}
+.tile.c3{background:linear-gradient(140deg,#2A7D1E,#298636)}
 /* journal */
 .entry{display:flex;gap:14px;align-items:center;padding:14px;border-radius:18px;background:var(--bg2);margin-bottom:10px;cursor:pointer;border:0;width:100%;font:inherit;color:var(--ink);text-align:left}
 html[data-theme="dark"] .entry{background:rgba(20,40,120,.6)}
@@ -224,6 +235,7 @@ html[data-theme="dark"] .entry .mini{color:#FFD21F}
     <button data-v="journal">Journal</button>
   </nav>
 
+  <main>
   <!-- TIRAGE -->
   <section id="v-tirage">
     <div id="t-setup">
@@ -314,6 +326,7 @@ html[data-theme="dark"] .entry .mini{color:#FFD21F}
       <div id="jlist"></div>
     </div>
   </section>
+  </main>
 
 </div>
 
@@ -337,8 +350,8 @@ function loadJ(){try{var a=JSON.parse(sget('yk_journal')||'[]');return Array.isA
 function saveJ(a){sset('yk_journal',JSON.stringify(a));}
 
 /* ---------- theme ---------- */
-function setTheme(t){document.documentElement.setAttribute('data-theme',t);$('themeBtn').textContent=t==='dark'?'☀':'☾';sset('yk_theme',t);if(t==='dark')Sky.start();else Sky.stop();}
-$('themeBtn').onclick=function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');};
+function setTheme(t,garder){document.documentElement.setAttribute('data-theme',t);$('themeBtn').textContent=t==='dark'?'☀':'☾';if(garder)sset('yk_mode',t);if(t==='dark')Sky.start();else Sky.stop();}
+$('themeBtn').onclick=function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true);};
 
 /* ---------- ciel etoile ---------- */
 var Sky=(function(){
@@ -639,7 +652,8 @@ $('impFile').addEventListener('change',function(){
 })();
 
 /* ---------- demarrage ---------- */
-setTheme(sget('yk_theme')==='dark'?'dark':'light');
+setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light');
+(function(){var sys=matchMedia('(prefers-color-scheme: dark)');if(sys.addEventListener)sys.addEventListener('change',function(e){if(!sget('yk_mode'))setTheme(e.matches?'dark':'light');});})();
 window.__yk={DATA:DATA,BY:BY,yarrow:yarrow,throwCoins:throwCoins};
 })();
 </script>
