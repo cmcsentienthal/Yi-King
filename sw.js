@@ -6,7 +6,7 @@
  *  l'ancien contenu en cache, et tu n'as aucun moyen de le voir.
  * ════════════════════════════════════════════════════════════════════
  */
-const VERSION = '2.00.02';
+const VERSION = '3.00.00';
 
 const CACHE = `yiking-${VERSION}`;
 
@@ -17,7 +17,11 @@ const A_PRECHARGER = [
   './icon-192.png',
   './icon-512.png',
   './favicon.svg',
-  './favicon.ico'
+  './favicon.ico',
+  './assets/fonts/marcellus-400-latin.woff2',
+  './assets/fonts/marcellus-400-latin-ext.woff2',
+  './assets/fonts/atkinson-hyperlegible-next-latin.woff2',
+  './assets/fonts/atkinson-hyperlegible-next-latin-ext.woff2'
 ];
 
 // Installation : on remplit le cache, puis skipWaiting() pour que cette
