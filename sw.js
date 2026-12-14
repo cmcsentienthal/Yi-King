@@ -6,7 +6,7 @@
  *  l'ancien contenu en cache, et tu n'as aucun moyen de le voir.
  * ════════════════════════════════════════════════════════════════════
  */
-const VERSION = '3.00.06';
+const VERSION = '3.00.07';
 
 const CACHE = `yiking-${VERSION}`;
 
